@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Сообщить об уязвимости (не публично)
+    url: https://t.me/vechecodex
+    about: Не создавайте публичный Issue для security-проблем. Напишите в Telegram с меткой [SECURITY]. См. SECURITY.md
+  - name: 📖 Манифест и концепция
+    url: https://github.com/alekseykostikov66/vechecodex-eth
+    about: Прежде чем предлагать изменения в протокол — прочитайте
+  - name: 💬 Telegram-канал
+    url: https://t.me/vechecodex
+    about: Обсуждение, вопросы, обратная связь
