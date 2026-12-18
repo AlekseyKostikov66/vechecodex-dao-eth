@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Казна — VECHECODEX.DAO.ETH</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">⚖️ VECHECODEX.DAO.ETH</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="verification.html">Верификация</a>
+    <a href="dashboard.html">Кабинет</a>
+    <a href="voting.html">Голосование</a>
+    <a href="proposals.html">Предложения</a>
+    <a href="treasury.html">Казна</a>
+    <button id="connect-btn" class="btn btn-sm">Подключить кошелёк</button>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 class="page-title">💰 Казна DAO</h1>
+
+  <div class="info-box">
+    <strong>ℹ️</strong> Казна — это ETH на контракте DAO. Расходовать средства можно только через принятое предложение.
+  </div>
+
+  <div class="card">
+    <h2>Баланс</h2>
+    <div class="info-row">
+      <span class="info-label">Адрес DAO:</span>
+      <span class="info-value" id="dao-address">—</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Текущий баланс:</span>
+      <span class="info-value" id="dao-balance"><span class="skeleton"></span></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📥 Пополнить казну</h2>
+    <p>Любой участник может перевести ETH в казну. Эти средства затем распределяются через голосования.</p>
+    <label>Сумма (ETH):</label>
+    <input type="text" id="deposit-amount" placeholder="0.1" inputmode="decimal">
+    <div style="margin-top: 15px;">
+      <button id="deposit-btn" class="btn">Отправить в казну</button>
+      <button id="copy-address-btn" class="btn btn-outline">Скопировать адрес</button>
+    </div>
+    <div id="deposit-status"></div>
+  </div>
+
+  <div class="card">
+    <h2>📤 Как потратить средства</h2>
+    <p>Чтобы выделить ETH из казны:</p>
+    <ol style="margin: 15px 0 15px 25px; color: var(--muted);">
+      <li>Создайте предложение на странице <a href="proposals.html" style="color: var(--gold);">Предложения</a>.</li>
+      <li>В поле «Действия» укажите получателя, сумму и калоата (data).</li>
+      <li>Дождитесь голосования (порог одобрения — 81%).</li>
+      <li>После принятия действие выполнится автоматически при <code>executeProposal</code>.</li>
+    </ol>
+    <p style="font-size: 0.9em; color: var(--muted);">
+      Пример действия: <code style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px;">[{"to":"0x...","value":"100000000000000000","data":"0x"}]</code>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Смета расходов</h2>
+    <p style="color: var(--muted);">Здесь будут отображаться принятые расходы и остаток бюджета.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+  const A = window.APP;
+
+  async function loadBalance() {
+    const addrEl = document.getElementById('dao-address');
+    const balEl  = document.getElementById('dao-balance');
+
+    const treasuryAddr = A.config.contracts.treasury;
+    addrEl.textContent = A.isZeroAddress(treasuryAddr) ? '—' : treasuryAddr;
+
+    if (!A.state.provider || A.isZeroAddress(treasuryAddr)) {
+      balEl.textContent = '—';
+      return;
+    }
+
+    try {
+      const wei = await A.state.provider.getBalance(treasuryAddr);
+      balEl.textContent = A.formatETH(wei);
+    } catch (e) {
+      balEl.textContent = '—';
+    }
+  }
+
+  document.getElementById('copy-address-btn').addEventListener('click', async () => {
+    const addr = A.config.contracts.treasury;
+    if (A.isZeroAddress(addr)) {
+      A.toast('Адрес ещё не задан', 'warning');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(addr);
+      A.toast('Адрес скопирован', 'success');
+    } catch (_) {
+      A.toast('Не удалось скопировать', 'error');
+    }
+  });
+
+  document.getElementById('deposit-btn').addEventListener('click', async () => {
+    const statusEl = document.getElementById('deposit-status');
+    const val = document.getElementById('deposit-amount').value.trim();
+
+    if (!A.state.account) {
+      const s = await A.connectWallet();
+      if (!s) return;
+    }
+    if (A.isZeroAddress(A.config.contracts.treasury)) {
+      statusEl.innerHTML = '<div class="status status-warning">Адрес казны ещё не задан</div>';
+      return;
+    }
+    if (!val || isNaN(Number(val)) || Number(val) <= 0) {
+      statusEl.innerHTML = '<div class="status status-error">Введите корректную сумму</div>';
+      return;
+    }
+
+    try {
+      const wei = ethers.parseEther(val);
+      const tx = await A.state.signer.sendTransaction({
+        to: A.config.contracts.treasury,
+        value: wei,
+      });
+      statusEl.innerHTML = '<div class="status status-warning">⏳ Отправка…</div>';
+      await tx.wait();
+      statusEl.innerHTML = '<div class="status status-success">✅ Средства отправлены в казну</div>';
+      loadBalance();
+    } catch (err) {
+      statusEl.innerHTML = '<div class="status status-error">Ошибка: ' + (err.shortMessage || err.message) + '</div>';
+    }
+  });
+
+  window.addEventListener('wallet:connected', loadBalance);
+  window.addEventListener('wallet:restored', loadBalance);
+
+  // Попробуем подключить read-only провайдер, если кошелёк не подключён
+  if (typeof ethers !== 'undefined' && !A.state.provider) {
+    try {
+      A.state.provider = new ethers.JsonRpcProvider('https://arb1.arbitrum.io/rpc');
+    } catch (_) {}
+  }
+  loadBalance();
+</script>
+
+</body>
+</html>

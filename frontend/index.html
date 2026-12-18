@@ -1,252 +1,141 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VECHECODEX.ETH — Народное самоуправление</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background: #fafaf7;
-            color: #1a1a1a;
-            line-height: 1.7;
-        }
-        header {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #b8860b;
-            text-decoration: none;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin-left: 25px;
-            transition: color 0.3s;
-        }
-        nav a:hover { color: #b8860b; }
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #fafaf7 0%, #e8e4d9 100%);
-        }
-        .hero h1 {
-            font-size: 3em;
-            color: #5c2e00;
-            margin-bottom: 20px;
-        }
-        .hero p {
-            font-size: 1.3em;
-            color: #555;
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 15px 35px;
-            background: #5c2e00;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 1.1em;
-            transition: background 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        .btn:hover { background: #b8860b; }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #5c2e00;
-            color: #5c2e00;
-            margin-left: 10px;
-        }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            padding: 60px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .feature {
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border-top: 4px solid #b8860b;
-        }
-        .feature h3 {
-            color: #5c2e00;
-            margin-bottom: 15px;
-            font-size: 1.4em;
-        }
-        .stats {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 50px 40px;
-            text-align: center;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 30px auto 0;
-        }
-        .stat-number {
-            font-size: 2.5em;
-            color: #b8860b;
-            font-weight: bold;
-        }
-        footer {
-            background: #1a1a1a;
-            color: #888;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #333;
-        }
-        footer a { color: #b8860b; text-decoration: none; }
-        #wallet-info {
-            background: #333;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-family: monospace;
-            font-size: 0.9em;
-        }
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2em; }
-            header { padding: 15px 20px; }
-            nav a { margin-left: 15px; font-size: 0.9em; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VECHECODEX.DAO.ETH — Народное самоуправление</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="logo">⚖️ VECHECODEX.ETH</a>
-    <nav>
-        <a href="index.html">Главная</a>
-        <a href="verification.html">Верификация</a>
-        <a href="dashboard.html">Кабинет</a>
-        <a href="voting.html">Голосование</a>
-        <button id="connect-btn" class="btn" style="padding: 8px 20px; font-size: 0.9em;">Подключить кошелёк</button>
-    </nav>
+  <a href="index.html" class="logo">⚖️ VECHECODEX.DAO.ETH</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="verification.html">Верификация</a>
+    <a href="dashboard.html">Кабинет</a>
+    <a href="voting.html">Голосование</a>
+    <a href="proposals.html">Предложения</a>
+    <a href="treasury.html">Казна</a>
+    <button id="connect-btn" class="btn btn-sm">Подключить кошелёк</button>
+  </nav>
 </header>
 
 <section class="hero">
-    <h1>Возвращение Вече</h1>
-    <p>Цифровая республика, где каждый совершеннолетний человек получает неотчуждаемое право голоса. Прямая демократия на блокчейне Arbitrum.</p>
-    <a href="verification.html" class="btn">Получить токен VECHE</a>
-    <a href="voting.html" class="btn btn-outline">Смотреть голосования</a>
+  <h1>Возвращение Вече</h1>
+  <p>Цифровая республика, где каждый совершеннолетний человек получает неотчуждаемое право голоса. Прямая демократия на блокчейне Arbitrum.</p>
+  <a href="verification.html" class="btn">Получить токен VECHE</a>
+  <a href="voting.html" class="btn btn-outline">Смотреть голосования</a>
 </section>
 
 <section class="features">
-    <div class="feature">
-        <h3>🗳️ Один человек — один голос</h3>
-        <p>Токен VECHE нельзя купить, продать или передать. Он выдаётся бесплатно после верификации личности.</p>
-    </div>
-    <div class="feature">
-        <h3>🔐 Непередаваемый (Soulbound)</h3>
-        <p>Ваш голос привязан к вам. Его нельзя украсть, унаследовать или отнять без вашего согласия.</p>
-    </div>
-    <div class="feature">
-        <h3>🤝 Делегирование с отзывом</h3>
-        <p>Доверьте голос эксперту и отзовите его в любой момент одним кликом. Ликвидная демократия.</p>
-    </div>
-    <div class="feature">
-        <h3>💰 Казна в ETH</h3>
-        <p>Финансы DAO хранятся в нативном ETH. Прозрачность всех операций на блокчейне Arbitrum.</p>
-    </div>
-    <div class="feature">
-        <h3>📜 Манифест в Bitcoin</h3>
-        <p>Основные принципы зафиксированы в блокчейне Bitcoin через OpenTimestamps. Изменить их невозможно без согласия 81% участников.</p>
-    </div>
-    <div class="feature">
-        <h3>🌐 Открытый код</h3>
-        <p>Весь код проекта публичен на GitHub. Любой может проверить, предложить улучшение или создать форк.</p>
-    </div>
+  <div class="feature">
+    <h3>🗳️ Один человек — один голос</h3>
+    <p>Токен VECHE нельзя купить, продать или передать. Он выдаётся бесплатно после верификации личности.</p>
+  </div>
+  <div class="feature">
+    <h3>🔐 Непередаваемый (Soulbound)</h3>
+    <p>Ваш голос привязан к вам. Его нельзя украсть, унаследовать или отнять без вашего согласия.</p>
+  </div>
+  <div class="feature">
+    <h3>🤝 Делегирование с отзывом</h3>
+    <p>Доверьте голос эксперту и отзовите его в любой момент одним кликом. Ликвидная демократия.</p>
+  </div>
+  <div class="feature">
+    <h3>💰 Казна в ETH</h3>
+    <p>Финансы DAO хранятся в нативном ETH. Прозрачность всех операций на блокчейне Arbitrum.</p>
+  </div>
+  <div class="feature">
+    <h3>📜 Манифест в Bitcoin</h3>
+    <p>Основные принципы зафиксированы в блокчейне Bitcoin через OpenTimestamps. Изменить их невозможно без согласия 81% участников.</p>
+  </div>
+  <div class="feature">
+    <h3>🌐 Открытый код</h3>
+    <p>Весь код проекта публичен на GitHub. Любой может проверить, предложить улучшение или создать форк.</p>
+  </div>
 </section>
 
 <section class="stats">
-    <h2 style="color: #b8860b;">Статистика DAO</h2>
-    <div class="stats-grid">
-        <div>
-            <div class="stat-number" id="stat-members">—</div>
-            <div>Участников</div>
-        </div>
-        <div>
-            <div class="stat-number" id="stat-proposals">—</div>
-            <div>Пропозалов</div>
-        </div>
-        <div>
-            <div class="stat-number" id="stat-treasury">— ETH</div>
-            <div>В казне</div>
-        </div>
-        <div>
-            <div class="stat-number">81%</div>
-            <div>Порог решений</div>
-        </div>
+  <h2>Статистика DAO</h2>
+  <div class="stats-grid">
+    <div>
+      <div class="stat-number" id="stat-members"><span class="skeleton"></span></div>
+      <div>Участников</div>
     </div>
+    <div>
+      <div class="stat-number" id="stat-proposals"><span class="skeleton"></span></div>
+      <div>Пропозалов</div>
+    </div>
+    <div>
+      <div class="stat-number" id="stat-treasury"><span class="skeleton"></span></div>
+      <div>В казне</div>
+    </div>
+    <div>
+      <div class="stat-number">81%</div>
+      <div>Порог решений</div>
+    </div>
+  </div>
 </section>
 
 <footer>
-    <p>VECHECODEX DAO © 2026 Aleksey Kostikov</p>
-    <p style="margin-top: 10px;">
-        <a href="https://github.com/AlekseyKostikov66/vechecodex-dao">GitHub</a> · 
-        <a href="https://t.me/vechecodex">Telegram</a> · 
-        <a href="https://alekseykostikov66.github.io/vechecodex-dao/legal/manifesto.txt">Манифест</a>
-    </p>
-    <p style="margin-top: 10px; font-size: 0.9em;">
-        Лицензия: GPL-3.0 (код) · CC BY-SA 4.0 (документы)
-    </p>
+  <p>VECHECODEX DAO © 2026 Aleksey Kostikov</p>
+  <p style="margin-top: 10px;">
+    <a href="https://github.com/AlekseyKostikov66/vechecodex-dao-eth">GitHub</a> ·
+    <a href="https://t.me/vechecodex">Telegram</a> ·
+    <a href="proposals.html">Предложения</a> ·
+    <a href="treasury.html">Казна</a>
+  </p>
+  <p style="margin-top: 10px; font-size: 0.9em;">
+    Лицензия: GPL-3.0 (код) · CC BY-SA 4.0 (документы)
+  </p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
 <script>
-    // Подключение MetaMask
-    const connectBtn = document.getElementById('connect-btn');
-    let userAddress = null;
+  (async function loadStats() {
+    const membersEl = document.getElementById('stat-members');
+    const propsEl = document.getElementById('stat-proposals');
+    const treasEl = document.getElementById('stat-treasury');
 
-    connectBtn.addEventListener('click', async () => {
-        if (typeof window.ethereum === 'undefined') {
-            alert('Пожалуйста, установите MetaMask: https://metamask.io');
-            return;
-        }
-        try {
-            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            userAddress = accounts[0];
-            const short = userAddress.slice(0, 6) + '...' + userAddress.slice(-4);
-            connectBtn.textContent = short;
-            connectBtn.style.background = '#2d7d46';
-            localStorage.setItem('wallet', userAddress);
-        } catch (err) {
-            console.error(err);
-        }
-    });
+    const finish = (el, text) => { el.innerHTML = text; };
 
-    // Восстановление сессии
-    window.addEventListener('load', () => {
-        const saved = localStorage.getItem('wallet');
-        if (saved) {
-            userAddress = saved;
-            const short = saved.slice(0, 6) + '...' + saved.slice(-4);
-            connectBtn.textContent = short;
-            connectBtn.style.background = '#2d7d46';
-        }
-    });
+    // Если кошелёк не подключён — подключим провайдер только для чтения
+    if (typeof ethers !== 'undefined' && !window.APP.state.provider) {
+      try {
+        window.APP.state.provider = new ethers.JsonRpcProvider('https://arb1.arbitrum.io/rpc');
+      } catch (e) { /* ignore */ }
+    }
 
-    // Заглушки для статистики (будут заменены после деплоя)
-    document.getElementById('stat-members').textContent = '0';
-    document.getElementById('stat-proposals').textContent = '0';
-    document.getElementById('stat-treasury').textContent = '0 ETH';
+    // Members
+    if (window.APP.isDeployed('vecheToken')) {
+      const total = await window.APP.readContract('vecheToken', 'totalSupply');
+      finish(membersEl, total != null ? window.APP.formatNumber(Number(total)) : '—');
+    } else {
+      finish(membersEl, '—');
+    }
+
+    // Proposals
+    if (window.APP.isDeployed('votingPlugin')) {
+      const count = await window.APP.readContract('votingPlugin', 'proposalCount');
+      finish(propsEl, count != null ? window.APP.formatNumber(Number(count)) : '—');
+    } else {
+      finish(propsEl, '—');
+    }
+
+    // Treasury
+    const treasuryAddr = window.APP.config.contracts.treasury;
+    if (window.APP.state.provider && !window.APP.isZeroAddress(treasuryAddr)) {
+      try {
+        const balance = await window.APP.state.provider.getBalance(treasuryAddr);
+        finish(treasEl, window.APP.formatETH(balance));
+      } catch (e) {
+        finish(treasEl, '—');
+      }
+    } else {
+      finish(treasEl, '—');
+    }
+  })();
 </script>
 
 </body>

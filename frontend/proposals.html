@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Предложения — VECHECODEX.DAO.ETH</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">⚖️ VECHECODEX.DAO.ETH</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="verification.html">Верификация</a>
+    <a href="dashboard.html">Кабинет</a>
+    <a href="voting.html">Голосование</a>
+    <a href="proposals.html">Предложения</a>
+    <a href="treasury.html">Казна</a>
+    <button id="connect-btn" class="btn btn-sm">Подключить кошелёк</button>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 class="page-title">📝 Создать предложение</h1>
+
+  <div class="info-box">
+    <strong>💡</strong> Предложение принимается, если «За» строго больше, чем «Против», а кворум превышен.
+    Вознаграждение автору (0.0005 ETH) выплачивается только за <strong>принятое</strong> предложение.
+  </div>
+
+  <div class="card">
+    <h2>Параметры предложения</h2>
+
+    <label for="title">Заголовок</label>
+    <input type="text" id="title" placeholder="Например: Выделить 0.1 ETH на аудит контрактов">
+
+    <label for="description">Описание</label>
+    <textarea id="description" placeholder="Подробно опишите, что и зачем предлагается. Ссылки, обоснование, риски."></textarea>
+
+    <div class="form-row">
+      <div>
+        <label for="start">Дата начала</label>
+        <input type="datetime-local" id="start">
+      </div>
+      <div>
+        <label for="end">Дата окончания</label>
+        <input type="datetime-local" id="end">
+      </div>
+    </div>
+
+    <label for="actions">Действия (опционально, JSON)</label>
+    <textarea id="actions" placeholder='[{"to":"0x...","value":"0","data":"0x"}]'></textarea>
+
+    <div style="margin-top: 20px;">
+      <button id="create-btn" class="btn">Создать предложение</button>
+      <button id="clear-btn" class="btn btn-outline">Очистить</button>
+    </div>
+
+    <div id="create-status"></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Мои предложения</h2>
+    <div id="my-proposals">
+      <p style="color: var(--muted);">Загрузка…</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+  const A = window.APP;
+  const statusEl = document.getElementById('create-status');
+  const myEl = document.getElementById('my-proposals');
+
+  // Autofill dates: now and +7 days
+  (function setDefaults() {
+    const now = new Date();
+    const week = new Date(now.getTime() + 7 * 24 * 3600 * 1000);
+    const fmt = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 16);
+    document.getElementById('start').value = fmt(now);
+    document.getElementById('end').value = fmt(week);
+  })();
+
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    ['title', 'description', 'actions'].forEach(id => document.getElementById(id).value = '');
+    statusEl.innerHTML = '';
+  });
+
+  document.getElementById('create-btn').addEventListener('click', async () => {
+    if (!A.state.account) {
+      const s = await A.connectWallet();
+      if (!s) return;
+    }
+    if (!A.isDeployed('votingPlugin')) {
+      statusEl.innerHTML = '<div class="status status-warning">⚠️ Контракт голосования ещё не развёрнут.</div>';
+      return;
+    }
+
+    const title = document.getElementById('title').value.trim();
+    const description = document.getElementById('description').value.trim();
+    const startStr = document.getElementById('start').value;
+    const endStr = document.getElementById('end').value;
+    const actionsStr = document.getElementById('actions').value.trim();
+
+    if (!title || !description) {
+      statusEl.innerHTML = '<div class="status status-error">Заполните заголовок и описание</div>';
+      return;
+    }
+    if (!startStr || !endStr) {
+      statusEl.innerHTML = '<div class="status status-error">Укажите даты</div>';
+      return;
+    }
+
+    const start = Math.floor(new Date(startStr).getTime() / 1000);
+    const end   = Math.floor(new Date(endStr).getTime() / 1000);
+    if (end <= start) {
+      statusEl.innerHTML = '<div class="status status-error">Дата окончания должна быть позже начала</div>';
+      return;
+    }
+
+    let actions = [];
+    if (actionsStr) {
+      try {
+        actions = JSON.parse(actionsStr);
+      } catch (e) {
+        statusEl.innerHTML = '<div class="status status-error">Действия: некорректный JSON</div>';
+        return;
+      }
+    }
+
+    const metadata = JSON.stringify({ title, description });
+    const actionsEncoded = actions.length
+      ? ethers.AbiCoder.defaultAbiCoder().encode(
+          ['tuple(address to, uint256 value, bytes data)[]'],
+          [actions.map(a => [a.to, BigInt(a.value || 0), a.data || '0x'])]
+        )
+      : '0x';
+
+    statusEl.innerHTML = '<div class="status status-warning">⏳ Отправка транзакции…</div>';
+
+    const r = await A.writeContract('votingPlugin', 'createProposal', [
+      metadata,
+      actionsEncoded,
+      0,
+      start,
+      end,
+    ]);
+
+    if (r) {
+      statusEl.innerHTML = '<div class="status status-success">✅ Предложение создано!</div>';
+      ['title', 'description', 'actions'].forEach(id => document.getElementById(id).value = '');
+      loadMyProposals();
+    }
+  });
+
+  async function loadMyProposals() {
+    if (!A.state.account || !A.isDeployed('votingPlugin')) {
+      myEl.innerHTML = '<p style="color: var(--muted);">Подключите кошелёк и дождитесь деплоя контракта.</p>';
+      return;
+    }
+    // Заглушка: список будет подгружаться из events ProposalCreated
+    myEl.innerHTML = `
+      <p style="color: var(--muted);">Пока нет ваших предложений.</p>
+      <p style="margin-top: 10px; font-size: 0.9em; color: var(--muted);">
+        Все ваши предложения также видны на странице <a href="voting.html" style="color: var(--gold);">Голосование</a>.
+      </p>
+    `;
+  }
+
+  window.addEventListener('wallet:connected', loadMyProposals);
+  window.addEventListener('wallet:restored', loadMyProposals);
+  loadMyProposals();
+</script>
+
+</body>
+</html>

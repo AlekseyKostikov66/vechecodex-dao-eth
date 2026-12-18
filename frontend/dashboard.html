@@ -1,244 +1,244 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Личный кабинет — VECHECODEX</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background: #fafaf7;
-            color: #1a1a1a;
-            line-height: 1.7;
-        }
-        header {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .logo { color: #b8860b; text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        nav a { color: #fff; text-decoration: none; margin-left: 25px; }
-        nav a:hover { color: #b8860b; }
-        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-        .card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-            border-left: 4px solid #b8860b;
-        }
-        .card h2 { color: #5c2e00; margin-bottom: 20px; }
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-        .info-label { color: #666; }
-        .info-value { font-weight: bold; color: #1a1a1a; }
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #5c2e00;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            font-size: 1em;
-            margin-top: 15px;
-            transition: background 0.3s;
-        }
-        .btn:hover { background: #b8860b; }
-        .btn-danger { background: #8b0000; }
-        .btn-danger:hover { background: #a52a2a; }
-        .status {
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 15px;
-        }
-        .status-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .status-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        .status-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1em;
-            font-family: monospace;
-            margin-top: 10px;
-        }
-        #login-prompt {
-            text-align: center;
-            padding: 60px 20px;
-        }
-        #login-prompt h2 { color: #5c2e00; margin-bottom: 20px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — VECHECODEX.DAO.ETH</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="logo">⚖️ VECHECODEX.ETH</a>
-    <nav>
-        <a href="index.html">Главная</a>
-        <a href="verification.html">Верификация</a>
-        <a href="dashboard.html">Кабинет</a>
-        <a href="voting.html">Голосование</a>
-    </nav>
+  <a href="index.html" class="logo">⚖️ VECHECODEX.DAO.ETH</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="verification.html">Верификация</a>
+    <a href="dashboard.html">Кабинет</a>
+    <a href="voting.html">Голосование</a>
+    <a href="proposals.html">Предложения</a>
+    <a href="treasury.html">Казна</a>
+    <button id="connect-btn" class="btn btn-sm">Подключить кошелёк</button>
+  </nav>
 </header>
 
 <div class="container">
+  <div id="login-prompt" style="display: none; text-align: center; padding: 60px 20px;">
+    <h2 style="color: var(--brand); margin-bottom: 20px;">🔐 Подключите кошелёк</h2>
+    <p>Для доступа к личному кабинету необходимо подключить MetaMask.</p>
+    <button id="login-btn" class="btn" style="margin-top: 15px;">Подключить MetaMask</button>
+  </div>
 
-    <div id="login-prompt" style="display: none;">
-        <h2>🔐 Подключите кошелёк</h2>
-        <p>Для доступа к личному кабинету необходимо подключить MetaMask.</p>
-        <button id="connect-btn" class="btn">Подключить MetaMask</button>
+  <div id="dashboard" style="display: none;">
+    <div class="card">
+      <h2>👤 Мой профиль</h2>
+      <div class="info-row">
+        <span class="info-label">Адрес кошелька:</span>
+        <span class="info-value" id="my-address">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Статус участника:</span>
+        <span class="info-value" id="member-status"><span class="skeleton"></span></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">ID токена VECHE:</span>
+        <span class="info-value" id="token-id">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Делегат:</span>
+        <span class="info-value" id="my-delegate">Не делегирован</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Залог (ETH):</span>
+        <span class="info-value" id="my-stake">—</span>
+      </div>
     </div>
 
-    <div id="dashboard" style="display: none;">
-        <div class="card">
-            <h2>👤 Мой профиль</h2>
-            <div class="info-row">
-                <span class="info-label">Адрес кошелька:</span>
-                <span class="info-value" id="my-address">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Статус участника:</span>
-                <span class="info-value" id="member-status">Проверка...</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">ID токена VECHE:</span>
-                <span class="info-value" id="token-id">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Вес голоса:</span>
-                <span class="info-value" id="vote-weight">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Делегат:</span>
-                <span class="info-value" id="my-delegate">Не делегирован</span>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>🤝 Делегирование голоса</h2>
-            <p>Вы можете передать свой голос другому участнику DAO. Делегирование можно отозвать в любой момент.</p>
-            
-            <label style="display: block; margin-top: 20px; color: #666;">Адрес делегата:</label>
-            <input type="text" id="delegate-address" placeholder="0x...">
-            
-            <button id="delegate-btn" class="btn">Делегировать голос</button>
-            <button id="revoke-btn" class="btn btn-danger">Отозвать делегирование</button>
-            
-            <div id="delegate-status"></div>
-        </div>
-
-        <div class="card">
-            <h2>📊 Моя активность</h2>
-            <div class="info-row">
-                <span class="info-label">Участий в голосованиях:</span>
-                <span class="info-value">0</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Созданных пропозалов:</span>
-                <span class="info-value">0</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Накоплено KOP (репутация):</span>
-                <span class="info-value">0</span>
-            </div>
-        </div>
+    <div class="card">
+      <h2>💰 Залог для голосования</h2>
+      <p>Внесённый залог используется для штрафов за игнорирование голосований. В любой момент можно вывести.</p>
+      <label>Сумма (ETH):</label>
+      <input type="text" id="stake-amount" placeholder="0.01" inputmode="decimal">
+      <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="deposit-btn" class="btn">Внести залог</button>
+        <button id="withdraw-btn" class="btn btn-danger">Вывести весь залог</button>
+      </div>
+      <div id="stake-status"></div>
     </div>
 
+    <div class="card">
+      <h2>🤝 Делегирование голоса</h2>
+      <p>Вы можете передать свой голос другому участнику DAO. Делегирование можно отозвать в любой момент.</p>
+      <label>Адрес делегата:</label>
+      <input type="text" id="delegate-address" placeholder="0x...">
+      <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="delegate-btn" class="btn">Делегировать голос</button>
+        <button id="revoke-btn" class="btn btn-danger">Отозвать</button>
+      </div>
+      <div id="delegate-status"></div>
+    </div>
+
+    <div class="card">
+      <h2>📊 Моя активность</h2>
+      <div class="info-row">
+        <span class="info-label">Участий в голосованиях:</span>
+        <span class="info-value" id="act-votes">—</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Созданных пропозалов:</span>
+        <span class="info-value" id="act-proposals">—</span>
+      </div>
+    </div>
+  </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
 <script>
-    // ⚠️ ВСТАВЬТЕ АДРЕС ВАШЕГО VecheToken ПОСЛЕ ДЕПЛОЯ
-   const VECHE_TOKEN_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+  const loginPrompt = document.getElementById('login-prompt');
+  const dashboard   = document.getElementById('dashboard');
+  const A           = window.APP;
 
-    const connectBtn = document.getElementById('connect-btn');
-    const loginPrompt = document.getElementById('login-prompt');
-    const dashboard = document.getElementById('dashboard');
-    let userAddress = null;
+  function showDashboard() {
+    loginPrompt.style.display = 'none';
+    dashboard.style.display = 'block';
+    document.getElementById('my-address').textContent = A.state.account || '—';
+    loadUserData();
+  }
 
-    async function connectWallet() {
-        if (typeof window.ethereum === 'undefined') {
-            alert('Установите MetaMask: https://metamask.io');
-            return;
-        }
+  async function loadUserData() {
+    const acc = A.state.account;
+    if (!acc) return;
+
+    // Member status
+    const memberEl = document.getElementById('member-status');
+    const tokenIdEl = document.getElementById('token-id');
+    const delegateEl = document.getElementById('my-delegate');
+    const stakeEl = document.getElementById('my-stake');
+
+    if (A.isDeployed('vecheToken')) {
+      const isMember = await A.readContract('vecheToken', 'isMember', [acc]);
+      memberEl.textContent = isMember ? '✅ Участник' : '⛔ Не верифицирован';
+      memberEl.style.color = isMember ? 'var(--ok)' : 'var(--no)';
+
+      if (isMember) {
+        // Получить tokenId (первый)
         try {
-            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            userAddress = accounts[0];
-            showDashboard();
-        } catch (err) {
-            console.error(err);
+          const provider = A.state.provider;
+          const c = new ethers.Contract(
+            A.config.contracts.vecheToken, A.abis.vecheToken, provider
+          );
+          const bal = await c.balanceOf(acc);
+          if (bal > 0n) {
+            const tid = await c.tokenOfOwnerByIndex(acc, 0n);
+            tokenIdEl.textContent = `#${tid.toString()}`;
+          } else {
+            tokenIdEl.textContent = '—';
+          }
+          const delegate = await c.delegates(acc);
+          delegateEl.textContent = A.isZeroAddress(delegate) ? 'Не делегирован' : A.shortAddr(delegate, 8, 6);
+        } catch (e) {
+          tokenIdEl.textContent = '—';
         }
+      }
+    } else {
+      memberEl.textContent = '⛔ Токен ещё не развёрнут';
+      memberEl.style.color = 'var(--warn-fg)';
     }
 
-    function showDashboard() {
-        loginPrompt.style.display = 'none';
-        dashboard.style.display = 'block';
-        document.getElementById('my-address').textContent = userAddress;
-        loadUserData();
+    if (A.isDeployed('votingPlugin')) {
+      const stake = await A.readContract('votingPlugin', 'stakes', [acc]);
+      stakeEl.textContent = stake != null ? A.formatETH(stake) : '—';
+    } else {
+      stakeEl.textContent = '—';
     }
+  }
 
-    async function loadUserData() {
-        // Заглушка: в реальном приложении здесь будет вызов контракта
-        // const contract = new ethers.Contract(VECHE_TOKEN_ADDRESS, abi, provider);
-        // const isMember = await contract.isMember(userAddress);
-        
-        const statusEl = document.getElementById('member-status');
-        if (VECHE_TOKEN_ADDRESS === '0x0000000000000000000000000000000000000000') {
-            statusEl.innerHTML = '<span style="color: #856404;">⚠️ Токен ещё не развёрнут. Данные будут доступны после деплоя.</span>';
-            document.getElementById('token-id').textContent = '—';
-            document.getElementById('vote-weight').textContent = '—';
-        } else {
-            statusEl.textContent = '✅ Участник';
-            statusEl.style.color = '#155724';
-        }
+  // Login button
+  document.getElementById('login-btn').addEventListener('click', async () => {
+    const s = await A.connectWallet();
+    if (s) showDashboard();
+  });
+
+  window.addEventListener('wallet:connected', showDashboard);
+  window.addEventListener('wallet:restored', () => { if (A.state.account) showDashboard(); });
+
+  // Initial state
+  if (A.state.account) showDashboard();
+  else loginPrompt.style.display = 'block';
+
+  // Stake
+  document.getElementById('deposit-btn').addEventListener('click', async () => {
+    const val = document.getElementById('stake-amount').value.trim();
+    const statusEl = document.getElementById('stake-status');
+    if (!val || isNaN(Number(val)) || Number(val) <= 0) {
+      statusEl.innerHTML = '<div class="status status-error">Введите корректную сумму</div>';
+      return;
     }
+    if (!A.isDeployed('votingPlugin')) {
+      statusEl.innerHTML = '<div class="status status-warning">Контракт голосования ещё не развёрнут</div>';
+      return;
+    }
+    const wei = ethers.parseEther(val);
+    const r = await A.writeContract('votingPlugin', 'depositStake', [], wei);
+    if (r) {
+      statusEl.innerHTML = '<div class="status status-success">✅ Залог внесён</div>';
+      loadUserData();
+    }
+  });
 
-    connectBtn.addEventListener('click', connectWallet);
+  document.getElementById('withdraw-btn').addEventListener('click', async () => {
+    const statusEl = document.getElementById('stake-status');
+    if (!A.state.account) {
+      statusEl.innerHTML = '<div class="status status-error">Подключите кошелёк</div>';
+      return;
+    }
+    if (!A.isDeployed('votingPlugin')) {
+      statusEl.innerHTML = '<div class="status status-warning">Контракт ещё не развёрнут</div>';
+      return;
+    }
+    const stake = await A.readContract('votingPlugin', 'stakes', [A.state.account]);
+    if (!stake || stake === 0n) {
+      statusEl.innerHTML = '<div class="status status-warning">Нет залога для вывода</div>';
+      return;
+    }
+    const r = await A.writeContract('votingPlugin', 'withdrawStake', [stake]);
+    if (r) {
+      statusEl.innerHTML = '<div class="status status-success">✅ Залог выведен</div>';
+      loadUserData();
+    }
+  });
 
-    document.getElementById('delegate-btn').addEventListener('click', () => {
-        const addr = document.getElementById('delegate-address').value.trim();
-        const statusEl = document.getElementById('delegate-status');
-        
-        if (!addr || !addr.startsWith('0x') || addr.length !== 42) {
-            statusEl.innerHTML = '<div class="status status-error">❌ Неверный адрес</div>';
-            return;
-        }
-        
-        if (VECHE_TOKEN_ADDRESS === '0x0000000000000000000000000000000000000000') {
-            statusEl.innerHTML = '<div class="status status-warning">⚠️ Токен ещё не развёрнут. Функция будет доступна после деплоя.</div>';
-            return;
-        }
-        
-        statusEl.innerHTML = '<div class="status status-success">✅ Транзакция отправлена (заглушка)</div>';
-    });
+  // Delegation
+  document.getElementById('delegate-btn').addEventListener('click', async () => {
+    const addr = document.getElementById('delegate-address').value.trim();
+    const statusEl = document.getElementById('delegate-status');
+    if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) {
+      statusEl.innerHTML = '<div class="status status-error">❌ Неверный адрес</div>';
+      return;
+    }
+    if (!A.isDeployed('vecheToken')) {
+      statusEl.innerHTML = '<div class="status status-warning">Токен ещё не развёрнут</div>';
+      return;
+    }
+    const r = await A.writeContract('vecheToken', 'delegate', [addr]);
+    if (r) {
+      statusEl.innerHTML = '<div class="status status-success">✅ Голос делегирован</div>';
+      loadUserData();
+    }
+  });
 
-    document.getElementById('revoke-btn').addEventListener('click', () => {
-        const statusEl = document.getElementById('delegate-status');
-        statusEl.innerHTML = '<div class="status status-success">✅ Делегирование отозвано (заглушка)</div>';
-    });
-
-    // Автоподключение
-    window.addEventListener('load', () => {
-        const saved = localStorage.getItem('wallet');
-        if (saved) {
-            userAddress = saved;
-            showDashboard();
-        } else {
-            loginPrompt.style.display = 'block';
-        }
-    });
+  document.getElementById('revoke-btn').addEventListener('click', async () => {
+    const statusEl = document.getElementById('delegate-status');
+    if (!A.isDeployed('vecheToken')) {
+      statusEl.innerHTML = '<div class="status status-warning">Токен ещё не развёрнут</div>';
+      return;
+    }
+    const r = await A.writeContract('vecheToken', 'revokeDelegation');
+    if (r) {
+      statusEl.innerHTML = '<div class="status status-success">✅ Делегирование отозвано</div>';
+      loadUserData();
+    }
+  });
 </script>
 
 </body>

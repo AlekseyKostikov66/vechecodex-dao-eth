@@ -9,8 +9,9 @@ const ARBISCAN_API_KEY = process.env.ARBISCAN_API_KEY || "";
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: "0.8.26",
+    version: "0.8.27",
     settings: {
+      viaIR: true, // <-- ЭТА СТРОКА РЕШАЕТ ПРОБЛЕМУ
       evmVersion: "cancun",
       optimizer: {
         enabled: true,

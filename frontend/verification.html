@@ -1,198 +1,107 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Верификация — VECHECODEX</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background: #fafaf7;
-            color: #1a1a1a;
-            line-height: 1.7;
-        }
-        header {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .logo { color: #b8860b; text-decoration: none; font-size: 1.5em; font-weight: bold; }
-        nav a { color: #fff; text-decoration: none; margin-left: 25px; }
-        nav a:hover { color: #b8860b; }
-        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .page-title {
-            color: #5c2e00;
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 3px double #b8860b;
-        }
-        .card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-            border-left: 4px solid #b8860b;
-        }
-        .card h2 { color: #5c2e00; margin-bottom: 15px; }
-        .method {
-            padding: 20px;
-            border: 2px solid #eee;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            transition: border-color 0.3s;
-        }
-        .method:hover { border-color: #b8860b; }
-        .method h3 { color: #5c2e00; margin-bottom: 10px; }
-        .method p { color: #555; margin-bottom: 15px; }
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #5c2e00;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            font-size: 1em;
-            transition: background 0.3s;
-        }
-        .btn:hover { background: #b8860b; }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-outline {
-            background: transparent;
-            border: 2px solid #5c2e00;
-            color: #5c2e00;
-        }
-        .status {
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 15px;
-        }
-        .status-success { background: #d4edda; color: #155724; }
-        .status-error { background: #f8d7da; color: #721c24; }
-        .status-warning { background: #fff3cd; color: #856404; }
-        .requirements {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        .requirements h4 { color: #5c2e00; margin-bottom: 10px; }
-        .requirements ul { margin-left: 25px; color: #555; }
-        .requirements li { margin-bottom: 8px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Верификация — VECHECODEX.DAO.ETH</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="logo">⚖️ VECHECODEX.ETH</a>
-    <nav>
-        <a href="index.html">Главная</a>
-        <a href="verification.html">Верификация</a>
-        <a href="dashboard.html">Кабинет</a>
-        <a href="voting.html">Голосование</a>
-    </nav>
+  <a href="index.html" class="logo">⚖️ VECHECODEX.DAO.ETH</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="verification.html">Верификация</a>
+    <a href="dashboard.html">Кабинет</a>
+    <a href="voting.html">Голосование</a>
+    <a href="proposals.html">Предложения</a>
+    <a href="treasury.html">Казна</a>
+    <button id="connect-btn" class="btn btn-sm">Подключить кошелёк</button>
+  </nav>
 </header>
 
 <div class="container">
-    <h1 class="page-title">🔐 Верификация и получение токена VECHE</h1>
+  <h1 class="page-title">🔐 Верификация и получение токена VECHE</h1>
 
-    <div class="card">
-        <h2>Как получить токен VECHE?</h2>
-        <p>Токен VECHE — это ваше неотчуждаемое право голоса в DAO. Он выдаётся <strong>бесплатно</strong> каждому совершеннолетнему человеку после прохождения верификации.</p>
-        
-        <div class="requirements">
-            <h4>Требования:</h4>
-            <ul>
-                <li>✅ Возраст 18+ лет</li>
-                <li>✅ Уникальность (один человек = один токен)</li>
-                <li>✅ Подтверждение через один из методов ниже</li>
-                <li>✅ Кошелёк MetaMask с сетью Arbitrum One</li>
-            </ul>
-        </div>
+  <div class="card">
+    <h2>Как получить токен VECHE?</h2>
+    <p>Токен VECHE — это ваше неотчуждаемое право голоса в DAO. Он выдаётся <strong>бесплатно</strong> каждому совершеннолетнему человеку после прохождения верификации.</p>
+    <div class="requirements">
+      <h4>Требования:</h4>
+      <ul>
+        <li>✅ Возраст 18+ лет</li>
+        <li>✅ Уникальность (один человек = один токен)</li>
+        <li>✅ Подтверждение через один из методов ниже</li>
+        <li>✅ Кошелёк MetaMask с сетью Arbitrum One</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Выберите метод верификации</h2>
+
+    <div class="method">
+      <h3>🌐 Gitcoin Passport</h3>
+      <p>Наиболее простой метод. Подтвердите уникальность через социальные аккаунты, GitHub, Twitter и другие источники. Требуется минимальный score 15+.</p>
+      <button class="btn" id="btn-gitcoin">Подключить Gitcoin Passport</button>
     </div>
 
-    <div class="card">
-        <h2>Выберите метод верификации</h2>
-
-        <div class="method">
-            <h3>🌐 Gitcoin Passport</h3>
-            <p>Наиболее простой метод. Подтвердите уникальность через социальные аккаунты, GitHub, Twitter и другие источники. Требуется минимальный score 15+.</p>
-            <button class="btn" onclick="verifyGitcoin()" id="btn-gitcoin">Подключить Gitcoin Passport</button>
-        </div>
-
-        <div class="method">
-            <h3>🌍 World ID (Worldcoin)</h3>
-            <p>Верификация через биометрию (сканирование радужки глаза через Orb). Максимальная защита от сибил-атак. ZK-доказательство уникальности.</p>
-            <button class="btn btn-outline" onclick="verifyWorldID()" id="btn-worldid" disabled>Скоро будет доступно</button>
-        </div>
-
-        <div class="method">
-            <h3>🤝 Web of Trust (Сеть доверия)</h3>
-            <p>Получите поручительство от 2+ существующих участников DAO. Идеально для сообществ с высокой степенью доверия.</p>
-            <button class="btn btn-outline" onclick="verifyWebOfTrust()" id="btn-wot" disabled>Скоро будет доступно</button>
-        </div>
-
-        <div id="verification-status"></div>
+    <div class="method">
+      <h3>🌍 World ID (Worldcoin)</h3>
+      <p>Верификация через биометрию (сканирование радужки глаза через Orb). Максимальная защита от сибил-атак. ZK-доказательство уникальности.</p>
+      <button class="btn btn-outline" disabled>Скоро будет доступно</button>
     </div>
 
-    <div class="card">
-        <h2>📜 Что вы получаете</h2>
-        <p>После успешной верификации на ваш адрес будет отправлен токен VECHE со следующими свойствами:</p>
-        <ul style="margin: 15px 0 15px 25px; color: #555;">
-            <li><strong>Непередаваемый</strong> — нельзя продать или передать</li>
-            <li><strong>Несгораемый</strong> — нельзя уничтожить</li>
-            <li><strong>Делегируемый</strong> — можно передать голос доверенному лицу</li>
-            <li><strong>Отзываемый</strong> — делегирование отзывается мгновенно</li>
-        </ul>
-        <p>С этим токеном вы сможете участвовать в голосованиях, создавать пропозалы и влиять на развитие DAO.</p>
+    <div class="method">
+      <h3>🤝 Web of Trust (Сеть доверия)</h3>
+      <p>Получите поручительство от 2+ существующих участников DAO. Идеально для сообществ с высокой степенью доверия.</p>
+      <button class="btn btn-outline" disabled>Скоро будет доступно</button>
     </div>
+
+    <div id="verification-status"></div>
+  </div>
+
+  <div class="card">
+    <h2>📜 Что вы получаете</h2>
+    <p>После успешной верификации на ваш адрес будет отправлен токен VECHE со следующими свойствами:</p>
+    <ul style="margin: 15px 0 15px 25px; color: #555;">
+      <li><strong>Непередаваемый</strong> — нельзя продать или передать</li>
+      <li><strong>Несгораемый</strong> — нельзя уничтожить</li>
+      <li><strong>Делегируемый</strong> — можно передать голос доверенному лицу</li>
+      <li><strong>Отзываемый</strong> — делегирование отзывается мгновенно</li>
+    </ul>
+    <p>С этим токеном вы сможете участвовать в голосованиях, создавать пропозалы и влиять на развитие DAO.</p>
+  </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<script src="app.js"></script>
 <script>
-    // ⚠️ ВСТАВЬТЕ АДРЕС VecheToken ПОСЛЕ ДЕПЛОЯ
-    const VECHE_TOKEN_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
-    const GITCOIN_VERIFIER_ADDRESS = '0x0000000000000000000000000000000000000000';
+  const statusEl = document.getElementById('verification-status');
 
-    const statusEl = document.getElementById('verification-status');
+  function showStatus(html, type = 'warning') {
+    statusEl.innerHTML = `<div class="status status-${type}">${html}</div>`;
+  }
 
-    async function verifyGitcoin() {
-        if (typeof window.ethereum === 'undefined') {
-            statusEl.innerHTML = '<div class="status status-error">❌ Установите MetaMask: https://metamask.io</div>';
-            return;
-        }
+  document.getElementById('btn-gitcoin').addEventListener('click', async () => {
+    const s = await window.APP.connectWallet();
+    if (!s) return;
 
-        if (VECHE_TOKEN_ADDRESS === '0x0000000000000000000000000000000000000000') {
-            statusEl.innerHTML = '<div class="status status-warning">⚠️ Токен VECHE ещё не развёрнут. Верификация будет доступна после деплоя на Arbitrum.</div>';
-            return;
-        }
-
-        try {
-            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-            statusEl.innerHTML = '<div class="status status-success">✅ Кошелёк подключён: ' + accounts[0].slice(0, 8) + '...<br>⏳ Ожидание Gitcoin Passport score...</div>';
-            
-            // Здесь будет интеграция с Gitcoin Passport SDK
-            setTimeout(() => {
-                statusEl.innerHTML = '<div class="status status-warning">🔄 Gitcoin Passport SDK будет интегрирован после деплоя. Следите за обновлениями в Telegram.</div>';
-            }, 1500);
-        } catch (err) {
-            statusEl.innerHTML = '<div class="status status-error">❌ Ошибка подключения: ' + err.message + '</div>';
-        }
+    if (!window.APP.isDeployed('vecheToken')) {
+      showStatus('⚠️ Токен VECHE ещё не развёрнут. Верификация будет доступна после деплоя на Arbitrum.', 'warning');
+      return;
     }
 
-    function verifyWorldID() {
-        statusEl.innerHTML = '<div class="status status-warning">⏳ World ID интеграция в разработке. Следите за обновлениями.</div>';
+    // Проверка: может, уже верифицирован
+    const isMember = await window.APP.readContract('vecheToken', 'isMember', [s.account]);
+    if (isMember) {
+      showStatus('✅ Вы уже являетесь участником DAO.', 'success');
+      return;
     }
 
-    function verifyWebOfTrust() {
-        statusEl.innerHTML = '<div class="status status-warning">⏳ Web of Trust будет доступен после запуска DAO. Сначала нужно набрать критическую массу участников.</div>';
-    }
+    showStatus('⏳ Gitcoin Passport SDK будет интегрирован после деплоя. Следите за обновлениями в Telegram.', 'warning');
+  });
 </script>
 
 </body>
